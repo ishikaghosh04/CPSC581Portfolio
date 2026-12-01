@@ -781,23 +781,10 @@ h1 span {
   outline-offset: 4px;
 }
 
-/* The closing credits section and footer finish the page with return-to-top links. */
+/* Reflection cards use a blush accent that echoes the portfolio palette. */
 .learning-card {
   padding: clamp(1.3rem, 3vw, 2rem);
   background: rgb(246 226 233 / 78%);
-}
-
-.credits {
-  min-height: 500px;
-  background: var(--pink);
-}
-
-.credits-body {
-  padding-top: 1.5rem;
-}
-
-.credits-body .text-link {
-  margin-top: 1rem;
 }
 
 .site-footer {
@@ -1345,7 +1332,7 @@ h1 span {
   }
 
   #home #drink-builder.chalkboard-builder {
-    width: min(78%, 520px);
+    width: min(78%, 30vw, 400px);
     margin-inline: auto;
   }
 
@@ -1421,7 +1408,7 @@ h1 span {
   position: absolute;
   left: 44%;
   bottom: 6%;
-  height: 48%;
+  height: 68%;
   z-index: 4;
 }
 
@@ -1458,7 +1445,7 @@ h1 span {
   position: absolute;
   left: calc(100% + 12px);
   bottom: 76%;
-  width: clamp(280px, 30vw, 370px);
+  width: clamp(360px, 30vw, 390px);
   box-sizing: border-box;
   padding: 12px;
   background: #fae6bf;
@@ -1468,7 +1455,7 @@ h1 span {
      3px 0 #503324,
      0 -3px #503324,
      0 3px #503324;
-  font: 400 14px / 1.35 "Courier New", monospace;
+  font: 400 15px / 1.35 "Courier New", monospace;
 }
 
 #home .ishika-bubble p {
@@ -1499,6 +1486,10 @@ h1 span {
   text-align: right;
 }
 
+#home .ishika-recipe-row span:last-child::before {
+  content: "\2192\00a0";
+}
+
 /* Stepped pixel tail pointing toward Ishika */
 #home .ishika-bubble::after {
   content: "";
@@ -1526,7 +1517,8 @@ h1 span {
     left: auto;
     right: 0;
     bottom: calc(100% + 10px);
-    width: min(370px, calc(100vw - 24px));
+    width: min(370px, calc(100vw - 48px));
+    font-size: 15px;
   }
 
   #home .ishika-bubble::after {
@@ -1536,23 +1528,236 @@ h1 span {
   }
 }
 
-/* Keep the Project 2 and 3 gallery cards equal in width and screenshot proportions. */
-#project-two .project-two-gallery,
-#project-three .project-two-gallery {
-  grid-template-columns: repeat(3, minmax(0, 1fr));
+@media (min-width: 900px) and (max-width: 1199px) {
+  #home .ishika-bubble {
+    right: 0;
+    bottom: 76%;
+    left: auto;
+    width: min(420px, calc(100vw - 48px));
+  }
+
+  #home .ishika-bubble::after {
+    right: 12px;
+    left: auto;
+    transform: scaleX(-1);
+  }
 }
 
-#project-two .project-two-gallery .image-placeholder,
-#project-three .project-two-gallery .image-placeholder {
+#project-one.project-one-scene {
+  background:
+    linear-gradient(90deg, rgb(24 18 14 / 35%), transparent 70%),
+    url("./assets/store-front/Brown Sugar Boba by the Window.png")
+      center / cover no-repeat;
+}
+
+#project-two.project-two-scene {
+  background:
+    linear-gradient(90deg, rgb(24 18 14 / 35%), transparent 70%),
+    url("./assets/store-front/Blue Hour Boba by the Window.png")
+      center / cover no-repeat;
+}
+
+#project-three.project-three-scene {
+  background:
+    linear-gradient(270deg, rgb(24 18 14 / 35%), transparent 70%),
+    url("./assets/store-front/Boba barista at sunlit open doors.png")
+      center / cover no-repeat;
+}
+
+/* Shared foreground layout for the three illustrated project sections. */
+.project.section:is(.project-one-scene, .project-two-scene, .project-three-scene) {
+  --showcase-max: 1440px;
+  --showcase-inline: 48px;
+  --showcase-block: 56px;
+  --showcase-gap: 32px;
+  --showcase-character-height: clamp(300px, 25vw, 360px);
+  --showcase-board-height: clamp(270px, 22.25vw, 320px);
+  box-sizing: border-box;
+  width: 100%;
+  padding: var(--showcase-block) var(--showcase-inline);
+}
+
+.project .project-showcase {
+  box-sizing: border-box;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 0.9fr) minmax(0, 1fr);
+  align-items: center;
+  gap: var(--showcase-gap);
+  width: 100%;
+  max-width: calc(var(--showcase-max) - var(--showcase-inline) * 2);
+  margin-inline: auto;
+}
+
+.project-showcase .showcase-board {
+  box-sizing: border-box;
+  justify-self: center;
+  width: min(100%, 440px);
+  min-height: var(--showcase-board-height);
+  padding: 24px 28px;
+
+
+  background: url("./assets/drink-menu/black-board.png") center / 115% 112% no-repeat;
+  color: #fff4dd;
+
+  overflow-wrap: anywhere;
+}
+
+.project-showcase .project-heading {
+  margin: 0 0 16px;
+  text-align: left;
+}
+
+.project-showcase .project-heading h2 {
+  font-size: 28px;
+  line-height: 1.1;
+}
+
+.project-showcase .project-heading h2 em,
+.project-showcase .showcase-board .eyebrow {
+  color: #e3eab9;
+}
+
+.project-showcase .project-subtitle {
+  margin: 12px 0 0;
+  color: inherit;
+}
+
+.project-showcase .project-about {
+  padding: 0;
+  background: transparent;
+  box-shadow: none;
+  backdrop-filter: none;
+  transform: none;
+}
+
+.project-showcase .project-about > p:last-child {
+  color: inherit;
+  font-size: 17px;
+  line-height: 1.5;
+}
+
+.showcase-host {
+  display: grid;
+  justify-items: center;
+  gap: 16px;
+  min-width: 0;
+}
+
+.showcase-bubble {
+  position: relative;
+  box-sizing: border-box;
+  width: min(100%, 340px);
+  margin: 0;
+  padding: 16px 20px;
+  border: 3px solid #503324;
+  background: #fae6bf;
+  color: #3d261d;
+  font: 400 17px / 1.4 "Courier New", monospace;
+  text-align: center;
+}
+
+.showcase-bubble::after {
+  position: absolute;
+  top: 100%;
+  left: calc(50% - 10px);
+  width: 20px;
+  height: 14px;
+  background: #503324;
+  clip-path: polygon(0 0, 100% 0, 50% 100%);
+  content: "";
+}
+
+.showcase-character {
+  display: block;
+  width: 100%;
+  height: var(--showcase-character-height);
+  object-fit: contain;
+  object-position: top center;
+}
+
+.showcase-media {
+  display: grid;
+  gap: 20px;
+  min-width: 0;
+}
+
+.project-showcase .project-gallery {
+  grid-template-columns: repeat(auto-fit, minmax(0, 1fr));
+  gap: 16px;
+  margin: 0;
+}
+
+.project-showcase .image-placeholder,
+.project-showcase .video-placeholder video {
   aspect-ratio: 16 / 9;
   padding: 0;
-}
-
-#project-two .project-two-gallery .image-placeholder img,
-#project-three .project-two-gallery .image-placeholder img {
   object-fit: contain;
 }
 
-#project-two .project-two-demo-label {
+.project-showcase .video-placeholder {
+  margin: 0;
+}
+
+.project-showcase .project-two-demo-label {
+  width: fit-content;
+  margin: 0 0 8px;
+  padding: 4px 8px;
+  border-radius: 4px;
+  background: #fae6bf;
+  color: #3d261d;
   text-transform: none;
+}
+
+.showcase-details {
+  grid-column: 1 / -1;
+  min-width: 0;
+}
+
+.showcase-details .project-info-grid {
+  margin-top: 0;
+}
+
+.showcase-details :is(.project-info-card, .learning-card) {
+  background: #edf1df;
+}
+
+.showcase-details :is(.project-info-card, .learning-card):hover {
+  background: #e1ead1;
+}
+
+@media (max-width: 1023px) {
+  .project.section:is(.project-one-scene, .project-two-scene, .project-three-scene) {
+    --showcase-inline: 32px;
+    --showcase-block: 32px;
+    --showcase-gap: 24px;
+  }
+
+  .project .project-showcase {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .showcase-media {
+    grid-column: 1 / -1;
+  }
+}
+
+@media (max-width: 767px) {
+  .project.section:is(.project-one-scene, .project-two-scene, .project-three-scene) {
+    --showcase-inline: 20px;
+    --showcase-block: 24px;
+    --showcase-character-height: 260px;
+  }
+
+  .project .project-showcase,
+  .showcase-details .project-info-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .project-showcase .project-gallery {
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 140px), 1fr));
+  }
+
+  .project-showcase :is(.project-subtitle, .project-info-card > p:not(.eyebrow), .learning-card > p:not(.eyebrow)) {
+    font-size: max(16px, 1rem);
+  }
 }

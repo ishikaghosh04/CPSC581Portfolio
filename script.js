@@ -52,6 +52,7 @@
   };
   const recipes = {
     "matcha:false": { label: "Visit Project 1", href: "#project-one" },
+    "matcha:true": { label: "Visit Project 3", href: "#project-three" },
     "blackTea:true": { label: "Visit Project 2", href: "#project-two" },
     "brownSugar:true": { label: "Visit Design Philosophy", href: "#philosophy" }
   };
