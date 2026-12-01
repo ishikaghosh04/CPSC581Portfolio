@@ -1996,3 +1996,42 @@ h1 span {
   color: #48664a;
   font: italic 400 1em Georgia, serif;
 }
+/* Match the heading cards across all three projects */
+:is(#project-one, #project-two, #project-three) .project-heading {
+  box-sizing: border-box;
+  width: 100%;
+  max-width: 1200px;
+  margin: 0 auto 16px;
+  padding: clamp(22px, 3vw, 36px);
+  background: #f4eee2;
+  border-radius: 20px;
+  box-shadow: 0 4px 16px rgb(48 52 35 / 7%);
+  text-align: center;
+}
+
+:is(#project-one, #project-two, #project-three) .project-heading > .eyebrow {
+  margin: 0 0 16px;
+  text-align: center;
+}
+
+:is(#project-one, #project-two, #project-three)
+:is(#project-title, #project-two-title, #project-three-title) {
+  margin: 0;
+  font-size: clamp(2rem, 4.2vw, 4rem);
+  line-height: 1.08;
+  text-align: center;
+}
+
+:is(#project-one, #project-two, #project-three)
+:is(#project-title, #project-two-title, #project-three-title) em {
+  display: inline;
+  color: #48664a;
+  font: italic 400 1em Georgia, serif;
+}
+
+:is(#project-one, #project-two, #project-three) .project-heading > .project-subtitle {
+  width: auto;
+  max-width: none;
+  margin: 14px 0 0;
+  text-align: center;
+}
