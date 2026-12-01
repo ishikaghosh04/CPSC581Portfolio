@@ -1556,3 +1556,443 @@ h1 span {
 #project-two .project-two-demo-label {
   text-transform: none;
 }
+.p1-showcase {
+  width: min(100%, 1200px);
+  min-width: 0;
+  margin-inline: auto;
+  display: grid;
+  gap: 16px;
+  color: #242720;
+}
+
+.p1-heading,
+.p1-demo,
+.p1-overview,
+.p1-writeup > article {
+  box-sizing: border-box;
+  min-width: 0;
+  border-radius: 18px;
+  box-shadow: 0 4px 16px #3034230d;
+}
+
+.p1-heading {
+  padding: clamp(20px, 3vw, 36px);
+  text-align: center;
+  background: #f4eee2;
+}
+
+.p1-showcase .p1-heading h2 {
+  margin: 0;
+  font-size: clamp(2rem, 4.2vw, 4rem);
+  line-height: 1.08;
+  letter-spacing: -0.045em;
+}
+
+.p1-heading h2 em {
+  display: inline;
+  color: #48664a;
+  font-family: Georgia, serif;
+  font-weight: 400;
+}
+
+.p1-heading p {
+  margin: 12px 0 0;
+}
+
+.p1-feature,
+.p1-overview,
+.p1-gallery,
+.p1-writeup {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 14px;
+}
+
+.p1-demo {
+  display: grid;
+  align-items: center;
+  overflow: hidden;
+  padding: 6px;
+  background: #f4eee2;
+}
+
+.p1-demo :is(video, iframe) {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 16 / 9;
+  border: 0;
+  border-radius: 12px;
+  background: #0b0c17;
+}
+
+.p1-overview {
+  padding: 12px;
+  background: #f0eee2;
+}
+
+.p1-about {
+  padding: clamp(14px, 2vw, 24px);
+  border-radius: 14px;
+  background: #e5ead8;
+}
+
+.p1-about h3 {
+  margin: 0 0 12px;
+  color: #485c42;
+  font-size: 0.75rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+
+.p1-gallery {
+  align-content: center;
+  gap: 8px;
+}
+
+.p1-gallery img {
+  display: block;
+  width: 100%;
+  aspect-ratio: 6 / 5;
+  object-fit: contain;
+  border-radius: 10px;
+  background: #e8e3d7;
+}
+
+.p1-writeup {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+
+.p1-writeup > article {
+  padding: clamp(16px, 2vw, 26px);
+  background: #e8ecd9;
+}
+
+.p1-writeup > article:last-child {
+  background: #f4e3e8;
+}
+
+.p1-writeup h3 {
+  margin: 0 0 8px;
+  font: 400 clamp(1.3rem, 2vw, 1.8rem) / 1.15 Georgia, serif;
+}
+
+.p1-about p,
+.p1-writeup p {
+  margin: 0;
+  line-height: 1.55;
+}
+
+.p1-links {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+.p1-links a {
+  padding: 11px 22px;
+  border-radius: 999px;
+  background: #d7e5ca;
+  color: #263426;
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.p1-links a:hover {
+  background: #c5d9b6;
+}
+
+@media (max-width: 900px) {
+  .p1-feature {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+@media (max-width: 600px) {
+  .p1-overview,
+  .p1-writeup {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+/* Project 1 — Family of Buttons */
+:is(#project-one, #project-two, #project-three) .project-content {
+  box-sizing: border-box;
+  width: min(100%, 1200px);
+  min-width: 0;
+  margin-inline: auto;
+}
+
+#project-one .project-heading,
+#project-one .p1-demo,
+#project-one .p1-overview {
+  box-sizing: border-box;
+  min-width: 0;
+  border-radius: 18px;
+  background: #f4eee2;
+  box-shadow: 0 4px 16px rgb(48 52 35 / 7%);
+}
+
+#project-one .project-heading {
+  margin: 0 0 16px;
+  padding: clamp(20px, 3vw, 34px);
+  text-align: center;
+}
+
+#project-one #project-title {
+  margin: 0;
+  font-size: clamp(2rem, 4.2vw, 4rem);
+  line-height: 1.08;
+}
+
+#project-one #project-title em {
+  display: inline;
+  color: #48664a;
+  font: italic 400 1em Georgia, serif;
+}
+
+#project-one .project-subtitle {
+  margin: 12px 0 0;
+}
+
+#project-one .p1-feature,
+#project-one .p1-overview,
+#project-one .project-gallery {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+#project-one .p1-feature {
+  gap: 16px;
+  margin-bottom: 16px;
+}
+
+#project-one .p1-demo {
+  display: grid;
+  align-items: center;
+  padding: 6px;
+}
+
+#project-one .p1-demo :is(video, iframe) {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 16 / 9;
+  border: 0;
+  border-radius: 12px;
+  background: #0b0c17;
+}
+
+#project-one .p1-overview {
+  gap: 12px;
+  padding: 12px;
+}
+
+#project-one .project-about {
+  min-width: 0;
+  width: auto;
+  margin: 0;
+  padding: clamp(14px, 1.6vw, 24px);
+  border-radius: 14px;
+  background: #e5ead8;
+}
+
+#project-one .project-gallery {
+  align-content: center;
+  gap: 8px;
+  min-width: 0;
+  width: auto;
+  margin: 0;
+}
+
+#project-one .project-gallery .image-placeholder {
+  min-width: 0;
+  min-height: 0;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 6 / 5;
+  overflow: hidden;
+  border-radius: 10px;
+  background: #e8e3d7;
+}
+
+#project-one .project-gallery img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+
+@media (max-width: 900px) {
+  #project-one .p1-feature {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+@media (max-width: 540px) {
+  #project-one .p1-overview {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+/* Project 2 layout details */
+#project-two .project-gallery.project-two-gallery {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+#project-two .project-two-gallery > .image-placeholder:last-child {
+  grid-column: 1 / -1;
+  aspect-ratio: 16 / 9;
+}
+
+#project-two .project-info-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+}
+
+#project-two .project-info-card {
+  min-width: 0;
+  padding: clamp(16px, 2vw, 26px);
+  border-radius: 18px;
+  background: #e8ecd9;
+}
+
+#project-two .project-info-card:last-child {
+  background: #f4e3e8;
+}
+
+#project-two .project-links {
+  display: flex;
+  justify-content: center;
+  margin-top: 16px;
+}
+
+#project-two .project-button {
+  border-radius: 999px;
+}
+
+@media (max-width: 600px) {
+  #project-two .project-info-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+/* Project 2 — screenshots above the overview */
+#project-two .p1-overview {
+  grid-template-columns: minmax(0, 1fr);
+  align-content: start;
+  gap: 12px;
+}
+
+#project-two .p1-overview > .project-two-gallery {
+  grid-row: 1;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  grid-template-rows: auto;
+  align-items: start;
+  gap: 10px;
+}
+
+#project-two .p1-overview > .project-about {
+  grid-row: 2;
+  max-width: none;
+}
+
+#project-two .project-two-gallery > .image-placeholder {
+  grid-column: auto;
+  grid-row: auto;
+  height: auto;
+  aspect-ratio: 4 / 3;
+}
+
+#project-two .project-two-gallery > .image-placeholder:last-child {
+  grid-column: auto;
+  aspect-ratio: 4 / 3;
+}
+/* Fit the white title card around its text */
+#philosophy > .section-heading {
+  align-self: start;
+  justify-self: start;
+  box-sizing: border-box;
+  width: fit-content;
+  max-width: 100%;
+  height: auto;
+  min-height: 0;
+  padding: 28px;
+}
+
+#philosophy > .section-heading #philosophy-title {
+  margin-bottom: 0;
+}
+
+/* Project 3 — photos above the overview */
+#project-three .p1-overview {
+  grid-template-columns: minmax(0, 1fr);
+  align-content: start;
+}
+
+#project-three .project-gallery.project-three-gallery {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  grid-template-rows: auto;
+  gap: 10px;
+}
+
+#project-three .project-three-gallery > .image-placeholder {
+  grid-column: auto;
+  grid-row: auto;
+  aspect-ratio: 4 / 3;
+}
+
+#project-three .project-info-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+}
+
+#project-three .project-info-card {
+  min-width: 0;
+  padding: clamp(16px, 2vw, 26px);
+  border-radius: 18px;
+  background: #e8ecd9;
+}
+
+#project-three .project-info-card:last-child {
+  background: #f4e3e8;
+}
+
+#project-three .project-links {
+  display: flex;
+  justify-content: center;
+  margin-top: 16px;
+}
+
+#project-three .project-button {
+  border-radius: 999px;
+}
+
+@media (max-width: 600px) {
+  #project-three .project-info-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+#project-three .project-heading {
+  box-sizing: border-box;
+  width: 100%;
+  max-width: 1200px;
+  margin: 0 auto 16px;
+  padding: clamp(22px, 3vw, 36px);
+  background: #f4eee2;
+  border-radius: 20px;
+  box-shadow: 0 4px 16px rgb(48 52 35 / 7%);
+  text-align: center;
+}
+
+#project-three #project-three-title {
+  margin: 0;
+  font-size: clamp(2rem, 4.2vw, 4rem);
+  line-height: 1.08;
+}
+
+#project-three #project-three-title em {
+  display: inline;
+  color: #48664a;
+  font: italic 400 1em Georgia, serif;
+}
