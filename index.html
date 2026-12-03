@@ -166,13 +166,13 @@
         <div class="project-info-grid">
           <article class="project-info-card">
             <p class="eyebrow">01 / Process</p>
-            <h3>Ideation Process</h3>
-            <p>The project started with a question about how a button could express someone’s personality through the way it responds. I proposed a constellation because each star could have its own appearance and behaviour while still belonging to the same sky. That gave me a way to represent both the individuals and the relationships within our team in one design.</p>
+            <h3>Design Decisions</h3>
+            <p>When I think about connections between people, I picture stars forming a constellation. That gave me a way to represent each teammate as a star with its own colour, expression, and response to hovering. When visitors selected multiple stars, connecting lines and highlighted hobby icons helped them see what those teammates had in common. We considered changing the whole background to each person’s favourite colour, but selecting several stars made that difficult. We lit up individual background stars instead, so several colours could appear together.</p>
           </article>
           <article class="project-info-card">
             <p class="eyebrow">02 / Interaction</p>
-            <h3>Interaction Design</h3>
-            <p>I worked on the initial design of the clickable icons and came up with the idea of revealing hobby icons beside a star when a visitor selected it. I also proposed connecting those icons back to the selected star with lines, so visitors could immediately tell whose hobbies they were looking at.</p>
+            <h3>My Contribution</h3>
+            <p>I proposed using a constellation to show both our individual personalities and the connections between us. I worked on the initial design of the clickable stars and proposed revealing hobby icons around each star when a visitor selected it. I also suggested connecting the icons back to their star with lines so visitors could tell whose interests they were looking at. Together, those choices helped turn the constellation idea into an interaction visitors could explore.</p>
           </article>
         </div>
 
@@ -209,7 +209,10 @@
   <div class="p1-overview">
     <div class="project-about">
       <p class="eyebrow">Project overview</p>
-      <p>Lighting Teacher is a two-person 3D learning tool. One person sets up a reference scene as the expert, and the other experiments with a spotlight to recreate it. I implemented two ways to adjust the light’s brightness. Learners can hold up one, two, or three fingers to select a brightness level, or use a voice command to make the same change. I also designed the interface layout so learners could easily find the controls and keep their attention on how the scene changed.</p>
+      <p>Lighting Teacher is a two-person 3D learning tool. One person sets up a reference scene as the expert, and the other experiments with a spotlight to recreate it.</p>
+      <p class="eyebrow">Interaction &amp; Interface Design</p>
+      <h3>Design Decisions</h3>
+      <p>When I draw, I often struggle to work out where the light is coming from and how moving it would change the shadows on a shape. I ran into the same problem in Blender while I was learning its controls. That experience led me to propose a focused activity where a beginner could adjust one spotlight and immediately see what changed. I mapped gestures and voice commands to the same three brightness levels so learners could switch inputs and keep the same settings. I also added a short hold and a progress indicator so learners could see their gesture was being recognized before it changed the light.</p>
     </div>
 
     <div class="project-gallery project-two-gallery" aria-label="Lighting Teacher screenshots">
@@ -227,16 +230,14 @@
 </div>
         <div class="project-info-grid">
           <article class="project-info-card">
-            <p class="eyebrow">01 / Process</p>
-            <h3>Ideation Process</h3>
-            <p>I proposed teaching lighting because light and shadow are essential to animation and take practice to work with. I found it difficult to manipulate them in Blender, especially while trying to understand how each adjustment changed the scene. That gave me the idea for a focused learning tool where beginners could experiment with a single spotlight and see the effect immediately.</p>
+            <p class="eyebrow">01 / Interaction</p>
+            <h3>My Contribution</h3>
+            <p>I proposed the lighting activity based on my own experience learning to work with light and shadows in Blender. I implemented two ways to control spotlight brightness: holding up one, two, or three fingers and saying a brightness command. I mapped both inputs to the same three levels and added a hold indicator so learners could see when a gesture was being recognized. I also arranged the workspace so learners could keep the 3D scene in view while finding and using the controls.</p>
           </article>
           <article class="project-info-card">
             <p class="eyebrow">02 / Tools</p>
-            <h3>Interaction &amp; Interface Design</h3>
-            <p><strong>Hand and voice controls —</strong> I implemented finger-count gestures and voice commands for brightness. Both inputs use the same three brightness levels, so learners can choose how they want to interact.</p>
-            <p><strong>Interface layout —</strong> I arranged the workspace to make the scene easy to look at and the controls easy to locate. I wanted learners to spend their time experimenting with light instead of searching for the next control.</p>
-            <p><strong>Project tech stack:</strong> TypeScript, HTML, CSS, Vite, Three.js, Node.js, Express, and Socket.IO.</p>
+            <h3>Technology Stack</h3>
+            <p>TypeScript, HTML, CSS, Vite, Three.js, Node.js, Express, and Socket.IO.</p>
           </article>
         </div>
         <div class="project-links" aria-label="Project links">
@@ -280,6 +281,8 @@
       <div class="project-about">
         <p class="eyebrow">Project overview</p>
         <p>Pass It On is an Arduino-based tabletop prototype that explores whether helping people find a comfortable pace at a shared meal could reduce food waste. It uses gentle cues to help diners notice each other’s pace and feel supported during the meal.</p>
+        <h3>Design Decisions</h3>
+        <p>I was new to electronics, and I wanted to see how sensors, lights, and movement could make a tabletop companion feel responsive during a meal. Our team came in with different interpretations of the brief, so we used a storyboard to bring our ideas together across the meal. We designed the companion to follow the slower diner’s rhythm and pause when someone stopped, giving diners room to eat at their own pace. For the end of the meal, we proposed Leftover Roulette as a playful way to decide who could take the remaining food home. Building the first model helped me think through how a familiar action, like lifting a bowl, could become an input the prototype could respond to.</p>
       </div>
     </div>
   </div>
@@ -287,7 +290,7 @@
   <div class="project-info-grid">
     <article class="project-info-card">
       <h3>My Contribution</h3>
-      <p>I proposed the original idea when our team was looking for ways to reduce food waste. I wanted to explore whether cues could help diners slow down or pause together when they were eating at different speeds. I led the project, built the first physical model, and programmed parts of the Arduino prototype.</p>
+      <p>I led the project and proposed using a tabletop companion to explore whether gentle pacing cues could make a shared meal feel more connected and encourage diners to be mindful of leftover food. I built our first physical model to give the team a tangible version of the idea, and I programmed parts of the Arduino prototype. Working across the concept, physical model, and code helped me think through how a familiar action, like lifting a bowl, could become an input the companion could respond to.</p>
     </article>
 
     <article class="project-info-card">
@@ -306,7 +309,62 @@
 </div>
       <span class="section-index">05 — 06</span>
     </section>
+    <section class="reflection-cafe" aria-labelledby="reflection-title">
+      <header class="reflection-title-card">
+  <p>Reflection</p>
+  <h2 id="reflection-title">
+    What I Learned <em>in CPSC 581</em>
+  </h2>
+</header>
 
+  <div class="reflection-layout">
+    <h3 class="reflection-panel-title">One last boba</h3>
+<div class="reflection-game" hidden>
+  <div class="reflection-cup" aria-hidden="true">
+    <div class="reflection-tea"></div>
+    <div class="reflection-milk"></div>
+    <div class="reflection-pearls">
+      <span></span><span></span><span></span><span></span><span></span>
+    </div>
+  </div>
+
+  <div class="reflection-actions">
+    <p>Hold each ingredient to fill your cup and reveal a reflection.</p>
+
+    <div class="reflection-control-group">
+      <div class="reflection-controls">
+        <button type="button" data-ingredient>Add boba</button>
+        <button type="button" data-ingredient>Pour the tea</button>
+        <button type="button" data-ingredient>Add the milk</button>
+      </div>
+      <progress max="1" value="0" aria-label="Cup filling progress"></progress>
+    </div>
+    <p class="reflection-status" role="status">Start with the boba.</p>
+    <button type="button" class="reflection-read-all">Read full reflection</button>
+  </div>
+</div>
+
+    <div class="reflection-copy">
+      <ol class="reflection-labels" aria-label="Reflection topics">
+        <li><h3 id="reflection-topic-1">Thinking about the person using it</h3></li>
+        <li><h3 id="reflection-topic-2">Learning beyond class</h3></li>
+        <li><h3 id="reflection-topic-3">What I’ll carry forward</h3></li>
+      </ol>
+      <div class="reflection-reading">
+      <article aria-labelledby="reflection-topic-1">
+        <p>CPSC 581 changed the questions I ask when I design. I used to start by thinking about what I could build. Across these projects, I started asking what someone would notice first, how they would know their action worked, and what might make the experience confusing. That shift helped me think more about the person using what I made.</p>
+      </article>
+
+      <article aria-labelledby="reflection-topic-2">
+        <p>A lot of the technology I used across the three assignments was new to me, and I learned much of it on my own while building the prototypes. For <em>Lighting Teacher</em>, I taught myself how to use MediaPipe to detect finger gestures. I added a short hold before a gesture could change the brightness and a progress indicator so learners could see that the system had recognized their input. In <em>Pass It On</em>, working with Arduino and sensors for the first time pushed me to think about how an everyday action, like lifting a bowl, could become an input for a physical prototype.</p>
+      </article>
+
+      <article aria-labelledby="reflection-topic-3">
+        <p>I enjoyed getting to put these experiments into my portfolio because they show how much I grew over the course. I came away more comfortable picking up unfamiliar tools and better at deciding when a tool could help me create the experience I had in mind.</p>
+      </article>
+    </div>
+  </div>
+</section>
   </main>
 
   <!-- The footer repeats the portfolio identity and provides another link to the top. -->

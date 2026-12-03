@@ -297,3 +297,123 @@
 
   eveningScene.src = "assets/store-front/evening-image.png";
 })();
+(() => {
+  function initReflection() {
+    const section = document.querySelector('.reflection-cafe');
+    if (!section) return;
+
+    const game = section.querySelector('.reflection-game');
+    const cup = section.querySelector('.reflection-cup');
+    const buttons = [...section.querySelectorAll('[data-ingredient]')];
+    const articles = [...section.querySelectorAll('.reflection-copy article')];
+    const progress = section.querySelector('progress');
+    const status = section.querySelector('.reflection-status');
+    const readAll = section.querySelector('.reflection-read-all');
+    const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+
+    const duration = 1000;
+    let stage = 0;
+    let elapsed = 0;
+    let pointerId = null;
+    let frame = 0;
+    let startedAt = 0;
+
+    function paint() {
+      const amount = Math.min(elapsed / duration, 1);
+      const fill = reducedMotion.matches ? 0 : amount;
+      const pearls = stage > 0 ? 1 : fill;
+      const tea = stage > 1 ? 1 : stage === 1 ? fill : 0;
+      const milk = stage > 2 ? 1 : stage === 2 ? fill : 0;
+
+      cup.style.setProperty('--pearls-visible', pearls);
+      cup.style.setProperty('--pearls-drop', `${-5 * (1 - pearls)}rem`);
+      cup.style.setProperty('--tea-height', `${tea * 62}%`);
+      cup.style.setProperty('--milk-height', `${milk * 25}%`);
+      progress.value = (stage + amount) / buttons.length;
+    }
+
+    function stopHold() {
+      cancelAnimationFrame(frame);
+      pointerId = null;
+    }
+
+    function completeStage() {
+      stopHold();
+      articles[stage].hidden = false;
+      stage += 1;
+      elapsed = 0;
+      const nextButton = buttons[stage];
+
+      // Move keyboard focus before disabling the completed button.
+      if (document.activeElement === buttons[stage - 1]) {
+        if (nextButton) nextButton.disabled = false;
+        (nextButton || readAll).focus({ preventScroll: true });
+      }
+      buttons.forEach((button, index) => {
+        button.disabled = index !== stage;
+      });
+
+      status.textContent = nextButton
+        ? `Reflection ${stage} unlocked. Next: ${nextButton.textContent}.`
+        : 'Your drink is ready. All three reflections are visible.';
+      paint();
+    }
+
+    function tick(now) {
+      if (pointerId === null) return;
+      elapsed = Math.min(now - startedAt, duration);
+      paint();
+
+      if (elapsed >= duration) {
+        completeStage();
+      } else {
+        frame = requestAnimationFrame(tick);
+      }
+    }
+
+    buttons.forEach((button, index) => {
+      button.addEventListener('pointerdown', (event) => {
+        if (index !== stage || pointerId !== null || event.button !== 0) return;
+
+        pointerId = event.pointerId;
+        button.setPointerCapture(pointerId);
+        startedAt = performance.now() - elapsed;
+        frame = requestAnimationFrame(tick);
+      });
+
+      for (const eventName of ['pointerup', 'pointercancel', 'lostpointercapture']) {
+        button.addEventListener(eventName, (event) => {
+          if (event.pointerId === pointerId) stopHold();
+        });
+      }
+
+      button.addEventListener('click', (event) => {
+        // Keyboard and assistive technology activation have no pointer click count.
+        if (event.detail === 0 && index === stage) completeStage();
+      });
+    });
+
+    window.addEventListener('blur', stopHold);
+
+    readAll.addEventListener('click', () => {
+      articles.forEach((article) => {
+        article.hidden = false;
+      });
+      status.textContent = 'All three reflections are visible.';
+    });
+
+    articles.forEach((article) => {
+      article.hidden = true;
+    });
+    buttons.slice(1).forEach((button) => {
+      button.disabled = true;
+    });
+    game.hidden = false;
+  }
+
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', initReflection, { once: true });
+  } else {
+    initReflection();
+  }
+})();
