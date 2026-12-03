@@ -2291,24 +2291,68 @@ h1 span {
 .reflection-cafe .reflection-labels {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
+  grid-auto-rows: minmax(4.25rem, auto);
   gap: 0.75rem;
+  width: 100%;
+  max-width: 65ch;
   margin: 0;
   padding: 0;
   list-style: none;
 }
 
 .reflection-cafe .reflection-labels li {
+  display: flex;
   min-width: 0;
 }
 
-.reflection-cafe .reflection-labels h3 {
-  margin: 0;
+.reflection-cafe [data-reflection-chapter] {
+  width: 100%;
+  min-height: 4.25rem;
+  padding: 0.6rem 0.8rem;
+  border: 1px solid #b8cfb3;
+  border-radius: 0.75rem;
+  background: #fffaf0;
   color: #314d3e;
   font-family: var(--serif);
   font-size: 0.9rem;
   font-weight: 700;
   line-height: 1.3;
   overflow-wrap: anywhere;
+  cursor: pointer;
+  transition:
+    background-color 160ms ease,
+    border-color 160ms ease,
+    box-shadow 160ms ease,
+    transform 160ms ease;
+}
+
+.reflection-cafe [data-reflection-chapter]:not(:disabled):hover {
+  box-shadow: 0 2px 6px rgb(49 77 62 / 12%);
+  transform: translateY(-1px);
+}
+
+.reflection-cafe [data-reflection-chapter]:not(:disabled):not([aria-pressed="true"]):hover {
+  border-color: #84a282;
+  background: #f1ead9;
+}
+
+.reflection-cafe [data-reflection-chapter][aria-pressed="true"] {
+  border-color: #365444;
+  background: #365444;
+  color: #fffaf0;
+}
+
+.reflection-cafe [data-reflection-chapter]:disabled {
+  border-color: #d5dad1;
+  background: #e9ece5;
+  color: #62695f;
+  opacity: 1;
+  cursor: not-allowed;
+}
+
+.reflection-cafe [data-reflection-chapter]:focus-visible {
+  outline: 2px solid #314d3e;
+  outline-offset: 3px;
 }
 
 .reflection-cafe .reflection-reading {
@@ -2330,13 +2374,34 @@ h1 span {
 }
 
 @media (prefers-reduced-motion: no-preference) {
-  .reflection-cafe .reflection-reading article:not([hidden]) {
-    animation: reflection-appear 250ms ease-out;
+  /* A soft fade works even without support for animating auto height. */
+  .reflection-cafe .reflection-copy > article:not([hidden]) {
+    animation: reflection-fade-in 400ms ease-out both;
   }
 
-  @keyframes reflection-appear {
+  @keyframes reflection-fade-in {
     from { opacity: 0; }
-    to { opacity: 1; }
+    to   { opacity: 1; }
+  }
+
+  @supports (interpolate-size: allow-keywords) {
+    .reflection-cafe .reflection-copy > article:not([hidden]) {
+      interpolate-size: allow-keywords;
+      height: auto;
+      overflow: clip;
+      opacity: 1;
+      animation: none;
+      transition:
+        height 420ms cubic-bezier(0.22, 1, 0.36, 1),
+        opacity 300ms ease-out 60ms;
+    }
+
+    @starting-style {
+      .reflection-cafe .reflection-copy > article:not([hidden]) {
+        height: 0;
+        opacity: 0;
+      }
+    }
   }
 }
 
@@ -2387,5 +2452,42 @@ h1 span {
 @media (max-width: 420px) {
   .reflection-cafe .reflection-labels {
     grid-template-columns: minmax(0, 1fr);
+  }
+}
+.reflection-cafe .reflection-reading {
+  display: grid;
+  padding: clamp(1rem, 3vw, 1.75rem);
+  border-radius: 0.9rem;
+  background: #f6f1e6;
+}
+
+/* Only stack the chapters once the interactive reader has initialized. */
+.reflection-cafe .reflection-reading.is-interactive > article,
+.reflection-cafe .reflection-reading.is-interactive > .reflection-placeholder {
+  grid-area: 1 / 1;
+  min-width: 0;
+  margin: 0;
+}
+
+.reflection-cafe .reflection-reading.is-interactive > [hidden] {
+  display: block;
+  visibility: hidden;
+}
+
+.reflection-cafe .reflection-placeholder {
+  align-self: center;
+  text-align: center;
+  font-style: italic;
+  color: #52604c;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .reflection-cafe .reflection-reading.is-interactive > article:not([hidden]) {
+    animation: reflection-page-fade 350ms ease-out both;
+  }
+
+  @keyframes reflection-page-fade {
+    from { opacity: 0; }
+    to { opacity: 1; }
   }
 }

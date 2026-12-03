@@ -305,7 +305,33 @@
     const game = section.querySelector('.reflection-game');
     const cup = section.querySelector('.reflection-cup');
     const buttons = [...section.querySelectorAll('[data-ingredient]')];
-    const articles = [...section.querySelectorAll('.reflection-copy article')];
+    const reading = section.querySelector('.reflection-reading');
+    const articles = [...reading.querySelectorAll('article')];
+    const placeholder = reading.querySelector('.reflection-placeholder');
+    function showReflection(index) {
+      articles.forEach((article, articleIndex) => {
+        article.hidden = articleIndex !== index;
+      });
+
+      placeholder.hidden = index !== -1;
+    }
+
+    const chapters = [...section.querySelectorAll('[data-reflection-chapter]')];
+    let unlockedCount = 0;
+
+    function openChapter(index) {
+      showReflection(index);
+
+      chapters.forEach((button, buttonIndex) => {
+        button.disabled = buttonIndex >= unlockedCount;
+        button.setAttribute('aria-pressed', String(buttonIndex === index));
+      });
+    }
+
+    chapters.forEach((button, index) => {
+      button.addEventListener('click', () => openChapter(index));
+    });
+
     const progress = section.querySelector('progress');
     const status = section.querySelector('.reflection-status');
     const readAll = section.querySelector('.reflection-read-all');
@@ -339,7 +365,8 @@
 
     function completeStage() {
       stopHold();
-      articles[stage].hidden = false;
+      unlockedCount = Math.max(unlockedCount, stage + 1);
+      openChapter(stage);
       stage += 1;
       elapsed = 0;
       const nextButton = buttons[stage];
@@ -355,7 +382,7 @@
 
       status.textContent = nextButton
         ? `Reflection ${stage} unlocked. Next: ${nextButton.textContent}.`
-        : 'Your drink is ready. All three reflections are visible.';
+        : 'Your drink is ready. All three chapters are available.';
       paint();
     }
 
@@ -396,15 +423,16 @@
     window.addEventListener('blur', stopHold);
 
     readAll.addEventListener('click', () => {
-      articles.forEach((article) => {
-        article.hidden = false;
-      });
-      status.textContent = 'All three reflections are visible.';
+      unlockedCount = articles.length;
+      openChapter(0);
+      status.textContent = 'All three chapters are available.';
     });
 
+    reading.classList.add('is-interactive');
     articles.forEach((article) => {
       article.hidden = true;
     });
+    openChapter(-1);
     buttons.slice(1).forEach((button) => {
       button.disabled = true;
     });
