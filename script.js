@@ -54,6 +54,7 @@
     "matcha:false": { label: "Visit Project 1", href: "#project-one" },
     "matcha:true": { label: "View Project 3 →", href: "#project-three" },
     "blackTea:true": { label: "Visit Project 2", href: "#project-two" },
+    "brownSugar:false": { label: "What I Learned in CPSC 581", href: "#reflection" },
     "brownSugar:true": { label: "Visit Design Philosophy", href: "#philosophy" }
   };
   // Percent positions and pixel offsets spread the sparkle animation around the cup.
